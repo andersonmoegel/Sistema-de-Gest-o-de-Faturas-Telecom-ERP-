@@ -1,22 +1,24 @@
 # 📊 Sistema de Gestão de Faturas Telecom (Python)
 
-Aplicação desktop desenvolvida em **Python** para **automação do registro e controle de faturas de operadoras de telecomunicações**.
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-07405E?style=flat&logo=sqlite&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat&logo=pandas&logoColor=white)
+
+Aplicação desktop desenvolvida em Python para automação do registro e controle de faturas de operadoras de telecomunicações.
 
 O sistema realiza:
 
-* 📄 **Leitura automática de PDFs de faturas**
-* 🧠 **Extração inteligente de dados**
-* 🗃 **Armazenamento estruturado em banco SQLite**
-* 📊 **Consulta com filtros avançados**
-* ✏️ **Edição e exclusão de registros**
-* 📅 **Controle de vencimentos**
-* 💰 **Cálculo automático de valores totais**
+- 📄 Leitura automática de PDFs de faturas
+- 🧠 Extração inteligente de dados
+- 🗃 Armazenamento estruturado em banco SQLite
+- 📊 Consulta com filtros avançados
+- ✏️ Edição e exclusão de registros
+- 📅 Controle de vencimentos
+- 💰 Cálculo automático de valores totais
 
-A interface gráfica foi construída utilizando **CustomTkinter**, com layout inspirado em **sistemas corporativos ERP**.
+A interface gráfica foi construída utilizando CustomTkinter, com layout inspirado em sistemas corporativos ERP.
 
----
-
-# 🧩 Arquitetura do Sistema
+## 🧩 Arquitetura do Sistema
 
 O projeto possui quatro componentes principais:
 
@@ -36,158 +38,102 @@ Fluxo operacional:
 
 ```
 PDF da Fatura
-     ↓
+      ↓
 Extração Inteligente
-     ↓
+      ↓
 Validação de dados
-     ↓
+      ↓
 Registro no Banco SQLite
-     ↓
+      ↓
 Consulta / Filtros / Edição
 ```
 
----
+## ⚙️ Tecnologias Utilizadas
 
-# ⚙️ Tecnologias Utilizadas
-
-| Tecnologia    | Função                    |
-| ------------- | ------------------------- |
-| Python        | Linguagem principal       |
+| Tecnologia | Função |
+|---|---|
+| Python | Linguagem principal |
 | CustomTkinter | Interface gráfica moderna |
-| Tkinter       | Componentes nativos       |
-| SQLite        | Banco de dados local      |
-| Pandas        | Manipulação de dados      |
-| PDFPlumber    | Extração de texto de PDFs |
-| tkcalendar    | Seleção de datas          |
-| Regex (re)    | Processamento de texto    |
+| Tkinter | Componentes nativos |
+| SQLite | Banco de dados local |
+| Pandas | Manipulação de dados |
+| PDFPlumber | Extração de texto de PDFs |
+| tkcalendar | Seleção de datas |
+| Regex (re) | Processamento de texto |
 
----
-
-# 📦 Dependências
+## 📦 Dependências
 
 Instale as bibliotecas necessárias:
 
-```bash
+```
 pip install customtkinter pdfplumber pandas tkcalendar
 ```
 
-Bibliotecas padrão utilizadas:
+Bibliotecas padrão utilizadas: `os`, `re`, `sqlite3`, `datetime`, `tkinter`
+
+## 🗄 Estrutura do Banco de Dados
+
+O sistema utiliza SQLite local. Arquivo gerado automaticamente: `telecom_shared.db`
+
+Tabela principal: `faturas`
+
+| Campo | Tipo | Descrição |
+|---|---|---|
+| id | INTEGER | Identificador único |
+| empresa | TEXT | Código da empresa |
+| operadora | TEXT | Nome da operadora |
+| mes_ano | TEXT | Referência da fatura |
+| valor | REAL | Valor da fatura |
+| vencimento | TEXT | Data de vencimento |
+| data_envio | TEXT | Data de registro no sistema |
+| ritm | TEXT | Número de chamado |
+| nf_servico | TEXT | Indica se possui NF |
+| usuario | TEXT | Usuário responsável pelo lançamento |
+
+## 🤖 Motor de Extração Inteligente
+
+O sistema possui um módulo de leitura automática de PDFs utilizando `pdfplumber`.
+
+A função principal é `extrair_inteligente(caminho_arquivo)`, que identifica automaticamente: operadora, empresa (via CNPJ), valor da fatura e data de vencimento.
+
+### 🧠 Estratégias de Extração
+
+**1️⃣ Identificação da Operadora**
+
+O sistema verifica o nome do arquivo (ex.: `CLARO_FATURA.pdf`, `TIM_123456.pdf`, `VIVO_JANEIRO.pdf`), comparando com a lista:
 
 ```
-os
-re
-sqlite3
-datetime
-tkinter
-```
-
----
-
-# 🗄 Estrutura do Banco de Dados
-
-O sistema utiliza **SQLite local**.
-
-Arquivo gerado automaticamente:
-
-```
-telecom_shared.db
-```
-
-Tabela principal:
-
-## `faturas`
-
-| Campo      | Tipo    | Descrição                           |
-| ---------- | ------- | ----------------------------------- |
-| id         | INTEGER | Identificador único                 |
-| empresa    | TEXT    | Código da empresa                   |
-| operadora  | TEXT    | Nome da operadora                   |
-| mes_ano    | TEXT    | Referência da fatura                |
-| valor      | REAL    | Valor da fatura                     |
-| vencimento | TEXT    | Data de vencimento                  |
-| data_envio | TEXT    | Data de registro no sistema         |
-| ritm       | TEXT    | Número de chamado                   |
-| nf_servico | TEXT    | Indica se possui NF                 |
-| usuario    | TEXT    | Usuário responsável pelo lançamento |
-
----
-
-# 🤖 Motor de Extração Inteligente
-
-O sistema possui um **módulo de leitura automática de PDFs** utilizando `pdfplumber`.
-
-A função principal é:
-
-```python
-extrair_inteligente(caminho_arquivo)
-```
-
-Ela identifica automaticamente:
-
-* Operadora
-* Empresa (via CNPJ)
-* Valor da fatura
-* Data de vencimento
-
----
-
-## 🧠 Estratégias de Extração
-
-### 1️⃣ Identificação da Operadora
-
-O sistema verifica o nome do arquivo:
-
-```
-CLARO_FATURA.pdf
-TIM_123456.pdf
-VIVO_JANEIRO.pdf
-```
-
-Comparando com a lista:
-
-```python
 OPERADORAS = [
-ALGAR, ATHENA, BITWAVE, BRDIGITAL,
-CLARO, EMBRATEL, FENIX, GNET,
-GWM, INVISTA, MUNDIVOX, NORTE TELECOM,
-OI, ORANGE, SIM FIBRA, TIM,
-UNIFIQUE, VIVO
+    ALGAR, ATHENA, BITWAVE, BRDIGITAL,
+    CLARO, EMBRATEL, FENIX, GNET,
+    GWM, INVISTA, MUNDIVOX, NORTE TELECOM,
+    OI, ORANGE, SIM FIBRA, TIM,
+    UNIFIQUE, VIVO
 ]
 ```
 
----
+**2️⃣ Identificação da Empresa via CNPJ**
 
-### 2️⃣ Identificação da Empresa via CNPJ
+O sistema busca CNPJs dentro do PDF usando regex:
 
-O sistema busca **CNPJs dentro do PDF** usando regex:
-
-```python
+```
 \d{2}\.?\d{3}\.?\d{3}/?\d{4}-?\d{2}
 ```
 
 Depois cruza com o mapa:
 
-```python
+```
 MAPA_CNPJ = {
     "12345678000123": "1001",
     ...
 }
 ```
 
-Convertendo o CNPJ em **código da empresa**.
+Convertendo o CNPJ em código da empresa.
 
----
+**3️⃣ Captura do Valor da Fatura**
 
-### 3️⃣ Captura do Valor da Fatura
-
-O sistema busca valores próximos a palavras-chave:
-
-```
-TOTAL A PAGAR
-VALOR TOTAL
-TOTAL DESTA FATURA
-VALOR LÍQUIDO
-```
+O sistema busca valores próximos a palavras-chave: TOTAL A PAGAR, VALOR TOTAL, TOTAL DESTA FATURA, VALOR LÍQUIDO.
 
 Regex usada:
 
@@ -195,127 +141,32 @@ Regex usada:
 (\d{1,3}(?:\.\d{3})*,\d{2})
 ```
 
-Caso não encontre:
+Caso não encontre, captura todos os valores do início do PDF e seleciona o maior valor encontrado.
 
-* captura todos os valores do início do PDF
-* seleciona o **maior valor encontrado**
+**4️⃣ Captura de Data de Vencimento**
 
----
+Busca datas no formato `dd/mm/aaaa` com a regex `\d{2}/\d{2}/\d{4}`, filtrando apenas datas válidas entre 2024 e 2030.
 
-### 4️⃣ Captura de Data de Vencimento
+## 🖥 Interface do Sistema
 
-Busca datas no formato:
+A aplicação possui 3 módulos principais.
 
-```
-dd/mm/aaaa
-```
+**1️⃣ Tela Principal** — importar PDF da fatura, conferir dados extraídos, inserir RITM, marcar presença de NF e salvar registro.
 
-Regex:
+Fluxo: selecionar PDF → auto extração → revisão manual → salvar registro.
 
-```
-\d{2}/\d{2}/\d{4}
-```
+**2️⃣ Painel de Consulta** — tela de controle com filtros por empresa, operadora, mês, ano e número de RITM. A tabela exibe: empresa, operadora, referência, valor, vencimento, envio, NF, RITM, status e usuário.
 
-E filtra apenas datas válidas entre:
+### 🚦 Indicadores de Status
 
-```
-2024 — 2030
-```
-
----
-
-# 🖥 Interface do Sistema
-
-A aplicação possui **3 módulos principais**.
-
----
-
-# 1️⃣ Tela Principal
-
-Funções:
-
-* Importar PDF da fatura
-* Conferir dados extraídos
-* Inserir RITM
-* Marcar presença de NF
-* Salvar registro
-
-Fluxo:
-
-```
-Selecionar PDF
-     ↓
-Auto extração
-     ↓
-Revisão manual
-     ↓
-Salvar registro
-```
-
----
-
-# 2️⃣ Painel de Consulta
-
-Tela de controle com filtros:
-
-Filtros disponíveis:
-
-* Empresa
-* Operadora
-* Mês
-* Ano
-* Número de RITM
-
-A tabela exibe:
-
-```
-Empresa
-Operadora
-Referência
-Valor
-Vencimento
-Envio
-NF
-RITM
-Status
-Usuário
-```
-
----
-
-# 🚦 Indicadores de Status
-
-O sistema calcula automaticamente:
-
-| Status      | Condição          |
-| ----------- | ----------------- |
+| Status | Condição |
+|---|---|
 | 🟢 NO PRAZO | vencimento ≥ hoje |
-| 🔴 VENCIDO  | vencimento < hoje |
+| 🔴 VENCIDO | vencimento < hoje |
 
----
+**✏️ Tela de Edição** — ao clicar duas vezes em um registro, abre a tela de gerenciamento, permitindo alterar empresa, operadora, valor, vencimento, RITM, atualizar presença de NF, e também excluir o registro.
 
-# ✏️ Tela de Edição
-
-Ao **clicar duas vezes em um registro**, abre a tela de gerenciamento.
-
-Permite:
-
-* Alterar empresa
-* Alterar operadora
-* Corrigir valor
-* Alterar vencimento
-* Editar RITM
-* Atualizar presença de NF
-
-Também é possível:
-
-```
-Excluir registro
-```
-
----
-
-# 📂 Estrutura de Arquivos Recomendada
+## 📂 Estrutura de Arquivos Recomendada
 
 ```
 telecom-faturas/
@@ -326,31 +177,27 @@ telecom-faturas/
 └── requirements.txt
 ```
 
----
+## ▶️ Como Executar o Sistema
 
-# ▶️ Como Executar o Sistema
+**1️⃣ Clone o repositório**
 
-1️⃣ Clone o repositório
-
-```bash
-git clone https://github.com/seuusuario/telecom-faturas.git
+```
+git clone https://github.com/andersonmoegel/Sistema-de-Gestao-de-Faturas-Telecom-ERP.git
 ```
 
-2️⃣ Instale dependências
+**2️⃣ Instale dependências**
 
-```bash
+```
 pip install -r requirements.txt
 ```
 
-3️⃣ Execute o sistema
+**3️⃣ Execute o sistema**
 
-```bash
+```
 python app.py
 ```
 
----
-
-# 🔐 Controle de Usuário
+## 🔐 Controle de Usuário
 
 O sistema registra automaticamente o usuário da máquina:
 
@@ -358,32 +205,19 @@ O sistema registra automaticamente o usuário da máquina:
 USUARIO_MAQUINA = os.getlogin()
 ```
 
-Este valor é armazenado no campo:
+Este valor é armazenado no campo `usuario`.
 
-```
-usuario
-```
+## 📈 Possíveis Melhorias Futuras
 
----
+- Dashboard financeiro
+- Gráficos de custos por operadora
+- Exportação para Excel
+- Importação em lote de PDFs
+- Integração com ServiceNow (RITM)
+- OCR para PDFs escaneados
+- Versão executável (.exe)
+- Banco de dados corporativo (PostgreSQL)
 
-# 📈 Possíveis Melhorias Futuras
+## 📄 Licença
 
-Sugestões de evolução do sistema:
-
-* Dashboard financeiro
-* Gráficos de custos por operadora
-* Exportação para Excel
-* Importação em lote de PDFs
-* Integração com ServiceNow (RITM)
-* OCR para PDFs escaneados
-* Versão executável (.exe)
-* Banco de dados corporativo (PostgreSQL)
-
----
-
-# 📄 Licença
-
-Este projeto pode ser utilizado para **fins corporativos e educacionais**.
-
----
-
+Este projeto pode ser utilizado para fins corporativos e educacionais.
